@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-Food Explorer</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+    <div class="logo">
+        <i class="fa-solid fa-utensils"></i>
+        <span>K-Food Explorer</span>
+    </div>
+
+    <div class="header-actions">
+        <button id="themeToggle">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+    </div>
+</header>
+
+<!-- NAVIGATION -->
+
+<nav class="bottom-nav">
+    <button class="nav-btn active" data-page="home">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+    </button>
+
+    <button class="nav-btn" data-page="explore">
+        <i class="fa-solid fa-compass"></i>
+        <span>Explore</span>
+    </button>
+
+    <button class="nav-btn" data-page="planner">
+        <i class="fa-solid fa-route"></i>
+        <span>Trip</span>
+    </button>
+
+    <button class="nav-btn" data-page="dashboard">
+        <i class="fa-solid fa-chart-pie"></i>
+        <span>Stats</span>
+    </button>
+
+    <button class="nav-btn" data-page="phrases">
+        <i class="fa-solid fa-language"></i>
+        <span>Phrases</span>
+    </button>
+</nav>
+
+<!-- ========================= -->
+<!-- HOME PAGE -->
+<!-- ========================= -->
+
+<section id="home" class="page active-page">
+
+    <div class="hero">
+        <h1>Explore Korea Through Food 🇰🇷</h1>
+        <p>Discover the best Korean dishes, cafes and food destinations.</p>
+
+        <div class="search-box">
+            <input type="text" id="searchInput"
+                placeholder="Search Korean foods...">
+            <button>
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Categories -->
+
+    <h2 class="section-title">Food Categories</h2>
+
+    <div class="categories">
+
+        <div class="category-card" data-category="Street Food">
+            <i class="fa-solid fa-hotdog"></i>
+            <span>Street Food</span>
+        </div>
+
+        <div class="category-card" data-category="BBQ">
+            <i class="fa-solid fa-fire"></i>
+            <span>BBQ</span>
+        </div>
+
+        <div class="category-card" data-category="Rice">
+            <i class="fa-solid fa-bowl-rice"></i>
+            <span>Rice</span>
+        </div>
+
+        <div class="category-card" data-category="Noodles">
+            <i class="fa-solid fa-bowl-food"></i>
+            <span>Noodles</span>
+        </div>
+
+        <div class="category-card" data-category="Soup">
+            <i class="fa-solid fa-mug-hot"></i>
+            <span>Soup</span>
+        </div>
+
+        <div class="category-card" data-category="Chicken">
+            <i class="fa-solid fa-drumstick-bite"></i>
+            <span>Chicken</span>
+        </div>
+
+        <div class="category-card" data-category="Dessert">
+            <i class="fa-solid fa-ice-cream"></i>
+            <span>Dessert</span>
+        </div>
+
+        <div class="category-card" data-category="Cafe">
+            <i class="fa-solid fa-coffee"></i>
+            <span>Cafe</span>
+        </div>
+
+    </div>
+
+    <!-- Popular Foods -->
+
+    <div class="section-header">
+        <h2 class="section-title">Popular Korean Foods</h2>
+        <button id="showAllFoodsBtn">View All</button>
+    </div>
+
+    <div id="popularFoods" class="food-grid"></div>
+
+    <!-- Popular Areas -->
+
+    <h2 class="section-title">Popular Food Areas</h2>
+
+    <div class="areas">
+
+        <div class="area-card" data-area="Hongdae">
+            <h3>Hongdae</h3>
+            <p>Street food & cafes</p>
+        </div>
+
+        <div class="area-card" data-area="Gangnam">
+            <h3>Gangnam</h3>
+            <p>Premium BBQ & Dining</p>
+        </div>
+
+        <div class="area-card" data-area="Myeongdong">
+            <h3>Myeongdong</h3>
+            <p>Tourist Food Paradise</p>
+        </div>
+
+        <div class="area-card" data-area="Seongsu">
+            <h3>Seongsu</h3>
+            <p>Trendy Cafes</p>
+        </div>
+
+        <div class="area-card" data-area="Insadong">
+            <h3>Insadong</h3>
+            <p>Traditional Korean Food</p>
+        </div>
+
+    </div>
+
+    <!-- Quiz -->
+
+    <div class="quiz-section">
+
+        <h2 class="section-title">Food Recommendation Quiz</h2>
+
+        <div class="quiz-card">
+
+            <h3>What flavor do you enjoy most?</h3>
+
+            <button class="quiz-option" data-answer="spicy">
+                🌶 Spicy
+            </button>
+
+            <button class="quiz-option" data-answer="sweet">
+                🍯 Sweet
+            </button>
+
+            <button class="quiz-option" data-answer="savory">
+                🍖 Savory
+            </button>
+
+            <button class="quiz-option" data-answer="light">
+                🥗 Light
+            </button>
+
+            <div id="quizResult"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================= -->
+<!-- EXPLORE PAGE -->
+<!-- ========================= -->
+
+<section id="explore" class="page">
+
+    <div class="page-header">
+        <h2>Explore Foods</h2>
+    </div>
+
+    <div class="filters">
+
+        <select id="categoryFilter">
+            <option value="">All Categories</option>
+            <option>Street Food</option>
+            <option>BBQ</option>
+            <option>Rice</option>
+            <option>Noodles</option>
+            <option>Soup</option>
+            <option>Chicken</option>
+            <option>Dessert</option>
+            <option>Cafe</option>
+        </select>
+
+        <select id="areaFilter">
+            <option value="">All Areas</option>
+            <option>Hongdae</option>
+            <option>Gangnam</option>
+            <option>Myeongdong</option>
+            <option>Seongsu</option>
+            <option>Insadong</option>
+        </select>
+
+    </div>
+
+    <div id="exploreFoods" class="food-grid"></div>
+
+</section>
+
+<!-- ========================= -->
+<!-- TRIP PLANNER -->
+<!-- ========================= -->
+
+<section id="planner" class="page">
+
+    <div class="page-header">
+        <h2>Food Trip Planner</h2>
+    </div>
+
+    <div class="planner-card">
+
+        <input type="text"
+            id="plannerInput"
+            placeholder="Add food destination">
+
+        <button id="addPlanBtn">
+            Add Destination
+        </button>
+
+        <ul id="plannerList"></ul>
+
+    </div>
+
+</section>
+
+<!-- ========================= -->
+<!-- DASHBOARD -->
+<!-- ========================= -->
+
+<section id="dashboard" class="page">
+
+    <div class="page-header">
+        <h2>Your Dashboard</h2>
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h3 id="favoriteCount">0</h3>
+            <p>Favorites</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="tripCount">0</h3>
+            <p>Trip Plans</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="badgeCount">0</h3>
+            <p>Badges</p>
+        </div>
+
+    </div>
+
+    <h2 class="section-title">Achievements</h2>
+
+    <div id="badgeContainer" class="badge-container"></div>
+
+    <h2 class="section-title">Favorite Foods</h2>
+
+    <div id="favoriteFoods" class="food-grid"></div>
+
+</section>
+
+<!-- ========================= -->
+<!-- PHRASES PAGE -->
+<!-- ========================= -->
+
+<section id="phrases" class="page">
+
+    <div class="page-header">
+        <h2>Korean Food Phrases</h2>
+    </div>
+
+    <div id="phraseContainer" class="phrase-container">
+
+        <div class="phrase-card">
+            <h3>안녕하세요</h3>
+            <p>Hello</p>
+            <button onclick="speakPhrase('안녕하세요')">
+                🔊 Speak
+            </button>
+        </div>
+
+        <div class="phrase-card">
+            <h3>맛있어요</h3>
+            <p>It's delicious</p>
+            <button onclick="speakPhrase('맛있어요')">
+                🔊 Speak
+            </button>
+        </div>
+
+        <div class="phrase-card">
+            <h3>추천해주세요</h3>
+            <p>Please recommend</p>
+            <button onclick="speakPhrase('추천해주세요')">
+                🔊 Speak
+            </button>
+        </div>
+
+        <div class="phrase-card">
+            <h3>얼마예요?</h3>
+            <p>How much is it?</p>
+            <button onclick="speakPhrase('얼마예요')">
+                🔊 Speak
+            </button>
+        </div>
+
+        <div class="phrase-card">
+            <h3>감사합니다</h3>
+            <p>Thank you</p>
+            <button onclick="speakPhrase('감사합니다')">
+                🔊 Speak
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================= -->
+<!-- FOOD DETAIL MODAL -->
+<!-- ========================= -->
+
+<div id="foodModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close-modal">&times;</span>
+
+        <img id="modalImage" src="" alt="food">
+
+        <h2 id="modalTitle"></h2>
+
+        <p id="modalDescription"></p>
+
+        <div class="modal-info">
+            <span id="modalPrice"></span>
+            <span id="modalRating"></span>
+            <span id="modalArea"></span>
+        </div>
+
+        <button id="favoriteBtn">
+            ❤️ Save Favorite
+        </button>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
